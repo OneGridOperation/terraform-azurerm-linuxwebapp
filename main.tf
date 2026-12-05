@@ -44,7 +44,7 @@ resource "azurerm_linux_web_app" "linux_web_app" {
     scm_ip_restriction_default_action = try(var.configuration.site_config.scm_ip_restriction_default_action, "Allow")
 
     dynamic "ip_restriction" {
-      for_each = try(var.configuration.ip_restriction, null) != null ? var.configuration.ip_restriction : []
+      for_each = try(var.configuration.site_config.ip_restriction, null) != null ? var.configuration.site_config.ip_restriction : []
       content {
         name       = try(ip_restriction.value.name, "")
         ip_address = ip_restriction.value.ip_address
@@ -52,20 +52,8 @@ resource "azurerm_linux_web_app" "linux_web_app" {
       }
     }
 
-    #dynamic "ip_restriction" {
-    #  for_each = try(var.configuration.site_config.ip_restrictions, null) != null ? var.configuration.site_config.ip_restrictions : []
-    #  content {
-    #    name        = ip_restriction.value.name
-    #    ip_address  = contains(keys(ip_restriction.value), "ip_address") ? ip_restriction.value["ip_address"] : null
-    #    service_tag = contains(keys(ip_restriction.value), "service_tag") ? ip_restriction.value["service_tag"] : null
-    #    action      = contains(keys(ip_restriction.value), "action") ? ip_restriction.value["action"] : null
-    #    priority    = contains(keys(ip_restriction.value), "priority") ? ip_restriction.value["priority"] : null
-    #    headers     = contains(keys(ip_restriction.value), "headers") ? ip_restriction.value["headers"] : null
-    #  }
-    #}
-
     dynamic "scm_ip_restriction" {
-      for_each = try(var.configuration.scm_ip_restriction, null) != null ? var.configuration.scm_ip_restriction : []
+      for_each = try(var.configuration.site_config.scm_ip_restriction, null) != null ? var.configuration.site_config.scm_ip_restriction : []
       content {
         name     = try(scm_ip_restriction.value.name, "")
         priority = try(scm_ip_restriction.value.priority, 65000)
