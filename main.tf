@@ -47,20 +47,19 @@ resource "azurerm_linux_web_app" "linux_web_app" {
       for_each = try(var.configuration.site_config.ip_restriction, null) != null ? var.configuration.site_config.ip_restriction : []
       content {
         name       = try(ip_restriction.value.name, "")
-        ip_address = ip_restriction.value.ip_address
+        priority   = try(ip_restriction.value.priority, 65000)
         action     = try(ip_restriction.value.action, "Allow")
+        ip_address = ip_restriction.value.ip_address
       }
     }
 
     dynamic "scm_ip_restriction" {
       for_each = try(var.configuration.site_config.scm_ip_restriction, null) != null ? var.configuration.site_config.scm_ip_restriction : []
       content {
-        name     = try(scm_ip_restriction.value.name, "")
-        priority = try(scm_ip_restriction.value.priority, 65000)
-        action   = try(scm_ip_restriction.value.action, "Allow")
-
-        ip_address                = scm_ip_restriction.value.ip_address
-        virtual_network_subnet_id = scm_ip_restriction.value.virtual_network_subnet_id
+        name       = try(scm_ip_restriction.value.name, "")
+        priority   = try(scm_ip_restriction.value.priority, 65000)
+        action     = try(scm_ip_restriction.value.action, "Allow")
+        ip_address = scm_ip_restriction.value.ip_address
       }
     }
   }
