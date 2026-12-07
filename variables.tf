@@ -106,7 +106,19 @@ variable "public_network_access_enabled" {
 }
 
 variable "vnet_image_pull_enabled" {
-  description = "Should the traffic for the image pull be routed over virtual network enabled. Defaults to `false`"
+  description = "(Optional) Should the traffic for the image pull be routed over virtual network enabled. Defaults to `false`"
   default     = false
+  type        = bool
+}
+
+variable "ftp_publish_basic_authentication_enabled" {
+  description = "(Optional) Should the default FTP Basic Authentication publishing profile be enabled. Defaults to `true`."
+  default     = true
+  type        = bool
+}
+
+variable "webdeploy_publish_basic_authentication_enabled" {
+  description = "(Optional) Should the default WebDeploy Basic Authentication publishing credentials enabled. Defaults to `true`."
+  default     = true
   type        = bool
 }
